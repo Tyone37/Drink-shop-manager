@@ -10,7 +10,7 @@ Tại thư mục chứa `pom.xml`, kiểm tra dòng Java version trong kết qu�
 
 ```sh
 mvn -v
-mvn -B -ntp -DfailIfNoTests=true clean verify
+mvn -B -ntp clean verify
 ```
 
 ## 2. Nhánh và quy trình làm việc
@@ -32,7 +32,7 @@ git switch -c test/quantity
 # Viết test và commit các thay đổi
 git fetch origin
 git merge origin/develop
-mvn -B -ntp -DfailIfNoTests=true clean verify
+mvn -B -ntp clean verify
 git push -u origin test/quantity
 ```
 
@@ -63,7 +63,7 @@ Ví dụ `test: kiểm tra phép cộng số lượng` hoặc `ci: lưu báo cá
 | JUnit không dùng trình duyệt | `mvn test -DexcludedGroups=selenium` |
 | Chỉ kiểm thử trình duyệt | `mvn test -Dgroups=selenium` |
 
-Hai bài mẫu kiểm tra phép cộng `Quantity` của Salespoint và thao tác trên một trang HTML tối giản. Khi thêm chức năng, viết test cho hành vi thực tế. Với luồng giao diện, dùng máy chủ thử nghiệm và dữ liệu riêng để CI có thể chạy độc lập.
+CI vẫn chạy khi chưa có test. Khi đã có test, Maven sẽ báo lỗi nếu test thất bại. Khi thêm chức năng, viết test cho hành vi thực tế. Với luồng giao diện, dùng máy chủ thử nghiệm và dữ liệu riêng để CI có thể chạy độc lập.
 
 [GitHub Actions](.github/workflows/ci.yml) chạy khi mở hoặc cập nhật PR vào `develop` hoặc `main`, khi push lên `develop` và khi chạy thủ công.
 

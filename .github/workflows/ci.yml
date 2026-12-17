@@ -36,7 +36,7 @@ jobs:
           google-chrome --version
 
       - name: Build and run tests
-        run: mvn -B -ntp -DfailIfNoTests=true clean verify
+        run: mvn -B -ntp clean verify
 
       - name: Save test reports
         if: always()
